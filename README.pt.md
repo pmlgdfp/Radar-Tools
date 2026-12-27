@@ -6,9 +6,17 @@ Todas as ferramentas num só plugin.
 
 ![Radar Tools](images/screen-radar.png)
 
+## Instalar e usar, em resumo
+
+1. Descarrega [`Radar-Tools-Setup.exe`](download/Radar-Tools-Setup.exe?raw=true), fecha o EuroScope e abre o instalador. Escolhe a pasta **Plugins** do pacote da tua vACC.
+2. Abre o EuroScope: **OTHER SET** > **Plug-ins...** > **Load** > **Radar-Tools.dll**. Na mesma janela, passa os teus ecrãs para a lista **Allowed to draw on types**.
+3. Fecha e volta a abrir o EuroScope uma vez. As janelas abrem-se em **Shortcut...**, na barra de cima.
+
+## Introdução
+
 ### O que é
 
-O **Radar Tools** junta num só ficheiro todas as listas, janelas e avisos. Serve em qualquer aeroporto e em qualquer vACC.
+O **Radar Tools** é o plugin do LPPC Tools sozinho: todas as listas, janelas e avisos num só ficheiro, para qualquer aeroporto e qualquer vACC. Quem controla em Faro usa antes o projeto **LPPC-Tools**, que traz o mesmo plugin com os mapas, a letra e os perfis.
 
 ### Para que serve
 
@@ -83,7 +91,7 @@ Para escolher à mão escreve `.LFRAIRPORT` e o código ICAO, por exemplo `.LFRA
 
 1. Clica num avião: abre a Extended Label e passas a poder escrever-lhe.
 2. A roda do rato faz zoom. Em cima de uma lista, anda na lista.
-3. <kbd>F11</kbd> põe o radar em ecrã inteiro.
+3. <kbd>F11</kbd> põe o radar em ecrã inteiro e volta a tirar.
 
 > [!NOTE]
 > Cada ferramenta tem o seu manual, no projeto dela.
