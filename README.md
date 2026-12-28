@@ -8,9 +8,11 @@ All the tools in one plug-in.
 
 ## Install and use, in short
 
-1. Download [`Radar-Tools-Setup.exe`](download/Radar-Tools-Setup.exe?raw=true), close EuroScope and open the installer. Choose the **Plugins** folder of the package of your vACC.
-2. Open EuroScope: **OTHER SET** > **Plug-ins...** > **Load** > **Radar-Tools.dll**. In the same window, move your displays to the list **Allowed to draw on types**.
+1. Download [`Radar-Tools-Quick.exe`](download/Radar-Tools-Quick.exe?raw=true), close EuroScope and double-click it. It installs everything by itself.
+2. Open EuroScope: it is already on.
 3. Close and open EuroScope once. The windows open from **Shortcut...**, in the top bar.
+
+There is also the normal installer, the `.zip` and the single files: see [Installation](#installation).
 
 ## Introduction
 
@@ -35,16 +37,26 @@ Everything is on the project page, in the folder [`download`](download). Choose 
 
 | File | What it is for |
 |---|---|
-| [`Radar-Tools-Setup.exe`](download/Radar-Tools-Setup.exe?raw=true) | Installer. This is the easiest way. |
+| [`Radar-Tools-Quick.exe`](download/Radar-Tools-Quick.exe?raw=true) | Quick. Double-click it and it is done: it finds EuroScope, installs the tool and switches it on. Double-click it again to take it out. |
+| [`Radar-Tools-Setup.exe`](download/Radar-Tools-Setup.exe?raw=true) | Normal. Installer where you choose the folder. |
 | [`Radar-Tools.zip`](download/Radar-Tools.zip?raw=true) | The plug-in, this manual and the licences, to copy by hand. |
 | [`Radar-Tools.dll`](download/Radar-Tools.dll?raw=true) | Only the plug-in. |
 
-### With the installer
+### The quick way
 
 1. Close EuroScope.
-2. Open **Radar-Tools-Setup.exe**. If Windows says “Windows protected your PC”, click **More info** and then **Run anyway**: the program does not have a paid signature.
+2. Double-click **Radar-Tools-Quick.exe** and accept the permission request of Windows. If Windows says “Windows protected your PC”, click **More info** and then **Run anyway**: the program does not have a paid signature.
+3. When it says **Done**, open EuroScope: **Radar Tools** is already on in every profile of the package of your vACC.
+
+> [!TIP]
+> To take it out, open **Radar-Tools-Quick.exe** again and answer **Yes**. If the vACC sends a new package and the tool no longer appears, open it too: it switches the tool on again.
+
+### The normal way, with the installer
+
+1. Close EuroScope.
+2. Open **Radar-Tools-Setup.exe**.
 3. Choose the **Plugins** folder of the package of your vACC, inside the EuroScope folder (for example, `EuroScope\LPPC\Plugins`).
-4. Press **Install** and wait until it ends.
+4. Press **Install** and wait until it ends. Then load the plug-in in EuroScope, as shown below.
 
 ### By hand
 
@@ -52,6 +64,8 @@ Everything is on the project page, in the folder [`download`](download). Choose 
 2. Copy **Radar-Tools.dll** to the **Plugins** folder of the package of your vACC. Do not rename the file: the name tells the plug-in which part to switch on.
 
 ### Loading the plug-in in EuroScope
+
+Only for the normal way and by hand. The quick way already does this.
 
 1. Open EuroScope and press **OTHER SET**, then **Plug-ins...**
 2. Press **Load** and choose **Radar-Tools.dll**.
@@ -63,9 +77,9 @@ Everything is on the project page, in the folder [`download`](download). Choose 
 
 ### Updating and removing
 
-**To update:** close EuroScope and install over it, or replace **Radar-Tools.dll** with the new one. The positions of the windows are kept.
+**To update:** open **Radar-Tools-Quick.exe** of the new version, or close EuroScope and install over it. The positions of the windows are kept.
 
-**To remove:** in **OTHER SET** > **Plug-ins...**, select **Radar Tools**, press **Unload** and delete the file. EuroScope goes back to what it was: none of its files are changed.
+**To remove:** open **Radar-Tools-Quick.exe** again and answer **Yes**. By hand: in **OTHER SET** > **Plug-ins...**, select **Radar Tools**, press **Unload** and delete the file. EuroScope goes back to what it was.
 
 ### Which airport
 
@@ -78,6 +92,65 @@ To choose by hand, type `.LFRAIRPORT` and the ICAO code, for example `.LFRAIRPOR
 ### The radar with Radar Tools
 
 ![The radar with Radar Tools](images/screen-radar-numbered.png)
+
+## Everything inside
+
+The plug-in has all these tools. Each one also has its own project, with manual and installer.
+
+### Lists
+
+| Tool | What it does |
+|---|---|
+| [Departure List](https://github.com/pmlgdfp/Departure-List) | The departure list of your airport |
+| [ETWR List](https://github.com/pmlgdfp/ETWR-List) | Flights that are going to enter your sector |
+| [Sector List](https://github.com/pmlgdfp/Sector-List) | All the flights of your sector in one list |
+| [Traffic Management List](https://github.com/pmlgdfp/Traffic-Management-List) | Sequence of the arrivals, with time and holding |
+| [Uncontrolled List](https://github.com/pmlgdfp/Uncontrolled-List) | Flights that belong to nobody |
+| [Lost List](https://github.com/pmlgdfp/Lost-List) | Flights that lost the radar signal |
+
+### Aircraft and labels
+
+| Tool | What it does |
+|---|---|
+| [Radar Labels](https://github.com/pmlgdfp/Radar-Labels) | Aircraft labels with a font that is easy to read |
+| [Extended Label](https://github.com/pmlgdfp/Extended-Label) | Everything about a flight in a black box |
+| [CPDLC Labels](https://github.com/pmlgdfp/CPDLC-Labels) | See on the callsign who is connected by CPDLC |
+| [Always Callsign](https://github.com/pmlgdfp/Always-Callsign) | The callsign always visible in the label |
+| [Traffic Beyond Range](https://github.com/pmlgdfp/Traffic-Beyond-Range) | See aircraft beyond the EuroScope range |
+| [Conflict Alert](https://github.com/pmlgdfp/Conflict-Alert) | Conflict alert between two aircraft |
+
+### Maps, routes, colours and font
+
+| Tool | What it does |
+|---|---|
+| [Second Radar](https://github.com/pmlgdfp/Second-Radar) | A second map inside the radar |
+| [Routes and Vectors](https://github.com/pmlgdfp/Routes-and-Vectors) | Route with times, vectors and directs on the map |
+| [VFR Routes](https://github.com/pmlgdfp/VFR-Routes) | The route of VFR flights, with times |
+
+### Windows, bar, mouse and keyboard
+
+| Tool | What it does |
+|---|---|
+| [Message Window](https://github.com/pmlgdfp/Message-Window) | All the messages in a window with tabs |
+| [METAR Bar](https://github.com/pmlgdfp/METAR-Bar) | METAR, TAF and ATIS letter in the top bar |
+| [NOTAM Window](https://github.com/pmlgdfp/NOTAM-Window) | The NOTAMs of the airports inside the radar |
+| [Airport ATIS](https://github.com/pmlgdfp/Airport-ATIS) | The ATIS of any airport, made and updated by itself |
+| [Radar Clock](https://github.com/pmlgdfp/Radar-Clock) | The radar clock, in UTC |
+| [Active Positions](https://github.com/pmlgdfp/Active-Positions) | Positions online and their frequencies |
+| [Sensor Status](https://github.com/pmlgdfp/Sensor-Status) | State of the radars and other sensors |
+| [Full Screen](https://github.com/pmlgdfp/Full-Screen) | EuroScope in full screen with the F11 key |
+| [Radar Mouse](https://github.com/pmlgdfp/Radar-Mouse) | The mouse as on a radar system |
+| [Radar Keys](https://github.com/pmlgdfp/Radar-Keys) | The F keys as on a radar keyboard |
+
+### Tower and ground
+
+| Tool | What it does |
+|---|---|
+| [Runway Sequence](https://github.com/pmlgdfp/Runway-Sequence) | Electronic runway strips, for the tower |
+| [DEP ARR List](https://github.com/pmlgdfp/DEP-ARR-List) | Departures and arrivals on the ground radar |
+| [DEP ARR Timer](https://github.com/pmlgdfp/DEP-ARR-Timer) | Seconds until each arrival and since each departure |
+
+These change files of your vACC, so they are installed separately: [Aircraft Symbols](https://github.com/pmlgdfp/Aircraft-Symbols), [Ground Traffic Filter](https://github.com/pmlgdfp/Ground-Traffic-Filter), [TopSky Fonts](https://github.com/pmlgdfp/TopSky-Fonts), [Radar Colours](https://github.com/pmlgdfp/Radar-Colours), [Radar Font](https://github.com/pmlgdfp/Radar-Font), [Airline Callsigns](https://github.com/pmlgdfp/Airline-Callsigns).
 
 ## Step by step
 
@@ -141,6 +214,8 @@ To build it: Python 3 with `pip install ziglang`, the file `EuroScopePlugIn.h` (
 ```
 bash src/build.sh Radar-Tools
 ```
+
+The installers are in [`installer`](installer) (NSIS). [`plugon.cpp`](installer/plugon.cpp) is what switches the plug-ins on in the EuroScope profiles.
 
 ## Licence
 
