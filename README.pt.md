@@ -63,6 +63,18 @@ Está tudo na página do projeto, na pasta [`download`](download). Escolhe **um*
 1. Fecha o EuroScope.
 2. Copia **Radar-Tools.dll** para a pasta **Plugins** do pacote da tua vACC. Não mudes o nome do ficheiro: é o nome que diz ao plugin que parte tem de ligar.
 
+### Linhas das definições
+
+Só à mão. O rápido e o instalador já as juntam.
+
+Assim não ficas com janelas repetidas do TopSky e do Ground Radar, o aviso de conflito tem som e o botão direito abre o Radar Menu.
+
+| Ficheiro | Onde | O que escrever |
+|---|---|---|
+| `TopSkySettingsLocal.txt` (pasta do TopSky) | No princípio | `Shortcut_RadarMenu_Combo=0x00` `Shortcut_RadarMenu=0x87` `Window_Clock=0` `Window_MsgIn=0` `Window_NOTAM=0` `List_Lost_Auto=0` `STCA_AlertSound=1` `STCA_Uncontrolled=1` `STCA_UseCFL=0` `STCA_LinPred_PredictionTime=80` |
+| `GRpluginSettingsLocal.txt` (pasta do Ground Radar) | No princípio | `Window_METAR=0` |
+| `GRpluginSettingsLocal.txt` (pasta do Ground Radar) | No fim, para cada aeroporto | `[LPFR]` `List_Arrival=0` |
+
 ### Ligar o plugin no EuroScope
 
 Só no modo normal e à mão. O rápido já faz isto.
@@ -150,7 +162,7 @@ O plugin traz estas ferramentas todas. Cada uma também tem um projeto só dela,
 | [DEP ARR List](https://github.com/pmlgdfp/DEP-ARR-List) | Partidas e chegadas no radar de solo |
 | [DEP ARR Timer](https://github.com/pmlgdfp/DEP-ARR-Timer) | Segundos até cada chegada e desde cada partida |
 
-Estas mudam ficheiros da tua vACC, por isso instalam-se à parte: [Aircraft Symbols](https://github.com/pmlgdfp/Aircraft-Symbols), [Ground Traffic Filter](https://github.com/pmlgdfp/Ground-Traffic-Filter), [TopSky Fonts](https://github.com/pmlgdfp/TopSky-Fonts), [Radar Colours](https://github.com/pmlgdfp/Radar-Colours), [Radar Font](https://github.com/pmlgdfp/Radar-Font), [Airline Callsigns](https://github.com/pmlgdfp/Airline-Callsigns).
+Estas mudam ficheiros da tua vACC, por isso instalam-se à parte: [Aircraft Symbols](https://github.com/pmlgdfp/Aircraft-Symbols), [Ground Traffic Filter](https://github.com/pmlgdfp/Ground-Traffic-Filter), [Altitude Alert](https://github.com/pmlgdfp/Altitude-Alert), [TopSky Fonts](https://github.com/pmlgdfp/TopSky-Fonts), [Radar Colours](https://github.com/pmlgdfp/Radar-Colours), [Radar Font](https://github.com/pmlgdfp/Radar-Font), [Airline Callsigns](https://github.com/pmlgdfp/Airline-Callsigns).
 
 ## Passo a passo
 
@@ -164,7 +176,7 @@ Estas mudam ficheiros da tua vACC, por isso instalam-se à parte: [Aircraft Symb
 
 1. Clica num avião: abre a Extended Label e passas a poder escrever-lhe.
 2. A roda do rato faz zoom. Em cima de uma lista, anda na lista.
-3. <kbd>F11</kbd> põe o radar em ecrã inteiro e volta a tirar.
+3. <kbd>F11</kbd> põe o radar em ecrã inteiro e volta a tirar. Deixa de aproximar o mapa: para isso usa a roda.
 
 > [!NOTE]
 > Cada ferramenta tem o seu manual, no projeto dela.

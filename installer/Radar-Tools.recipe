@@ -1,0 +1,23 @@
+block RADAR-TOOLS
+lines TopSky.dll TopSkySettingsLocal.txt
+Shortcut_RadarMenu_Combo=0x00
+Shortcut_RadarMenu=0x87
+Window_Clock=0
+Window_MsgIn=0
+Window_NOTAM=0
+List_Lost_Auto=0
+STCA_AlertSound=1
+STCA_Uncontrolled=1
+STCA_UseCFL=0
+STCA_LinPred_PredictionTime=80
+end
+lines GRplugin.dll GRpluginSettingsLocal.txt
+Window_METAR=0
+end
+each GRplugin.dll GRpluginSettingsLocal.txt GRpluginSettings.txt
+List_Arrival=0
+end
+swap DepartureList*.txt m_Visible:1 => m_Visible:0
+swap Plugins*.txt TopSky plugin:ACList/Sector List/m_Visible:1 => TopSky plugin:ACList/Sector List/m_Visible:0
+swap Plugins*.txt TopSky plugin:ACList/Uncontrolled List 1/m_Visible:1 => TopSky plugin:ACList/Uncontrolled List 1/m_Visible:0
+swap Plugins*.txt TopSky plugin:ACList/Traffic Management List 1/m_Visible:1 => TopSky plugin:ACList/Traffic Management List 1/m_Visible:0
