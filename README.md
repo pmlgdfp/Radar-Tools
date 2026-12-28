@@ -194,6 +194,7 @@ These change files of your vACC, so they are installed separately: [Aircraft Sym
 | `.LFRSTCA` | Conflict alert for VFR. |
 | `.LFRAIRPORT XXXX` | Chooses the airport. |
 | `.LFRTIDY` | Arranges the windows of the ground radar. |
+| `.LFRSYNC` | Switches the sharing with the other controllers on or off. |
 | `.LFRHELP` | Shows all the commands. |
 
 ## If something goes wrong

@@ -194,6 +194,7 @@ Estas mudam ficheiros da tua vACC, por isso instalam-se à parte: [Aircraft Symb
 | `.LFRSTCA` | Aviso de conflito dos VFR. |
 | `.LFRAIRPORT XXXX` | Escolhe o aeroporto. |
 | `.LFRTIDY` | Arruma as janelas do radar de solo. |
+| `.LFRSYNC` | Liga ou desliga a partilha com os outros controladores. |
 | `.LFRHELP` | Mostra os comandos todos. |
 
 ## Se algo correr mal
