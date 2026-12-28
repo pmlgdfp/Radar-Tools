@@ -16,6 +16,10 @@ Todas as ferramentas num só plugin.
 
 Também há o instalador normal, o `.zip` e os ficheiros soltos: está tudo em [Instalar](#instalar).
 
+## Para o package de uma vACC
+
+Tudo num só ficheiro, sem instalador: [**Radar-Tools-codigo.zip**](https://github.com/pmlgdfp/Radar-Tools/raw/main/download/Radar-Tools-codigo.zip). Traz a `Radar-Tools.dll`, que é a única coisa que é preciso pôr no package, o código dela e um LEIA-ME. O código também se vê aqui, em [`src`](src).
+
 ## Introdução
 
 ### O que é
@@ -224,7 +228,7 @@ Se nada disto resolver, abre um **Issue** na página do projeto (https://github.
 
 ## Código
 
-O código está em [`src`](src). Todas as ferramentas saem do mesmo código: o nome da DLL diz que parte se liga (a tabela está em `mod199.h`).
+O código está em [`src`](src). Todas as ferramentas saem do mesmo código: o nome da DLL diz que parte se liga (a tabela está em `core/parts.h`).
 
 Para compilar: Python 3 com `pip install ziglang`, o ficheiro `EuroScopePlugIn.h` (ficheiros de desenvolvimento de plugins do EuroScope) na pasta `src/inc`, e depois
 
