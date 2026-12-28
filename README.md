@@ -160,7 +160,7 @@ The plug-in has all these tools. Each one also has its own project, with manual 
 
 | Tool | What it does | Downloads |
 |---|---|---|
-| [Runway Sequence](https://github.com/pmlgdfp/Runway-Sequence) | Electronic runway strips, for the tower | ![Runway-Sequence](https://img.shields.io/github/downloads/pmlgdfp/Runway-Sequence/total?label=) |
+| [Runway Sequence](https://github.com/pmlgdfp/Runway-Sequence) | Electronic strips for the tower: the parked aircraft in one list, the moving ones in the other | ![Runway-Sequence](https://img.shields.io/github/downloads/pmlgdfp/Runway-Sequence/total?label=) |
 | [DEP ARR List](https://github.com/pmlgdfp/DEP-ARR-List) | Departures and arrivals on the ground radar | ![DEP-ARR-List](https://img.shields.io/github/downloads/pmlgdfp/DEP-ARR-List/total?label=) |
 | [DEP ARR Timer](https://github.com/pmlgdfp/DEP-ARR-Timer) | Seconds until each arrival and since each departure | ![DEP-ARR-Timer](https://img.shields.io/github/downloads/pmlgdfp/DEP-ARR-Timer/total?label=) |
 
@@ -201,7 +201,9 @@ These change files of your vACC, so they are installed separately: [Aircraft Sym
 | `.LFRMSG` | Message Window. |
 | `.LFRMET` | METAR and TAF. |
 | `.LFRNOTAM` | NOTAM button. |
-| `.LFRSEQ` | Runway strips. |
+| `.LFRSEQ` | RWY Sequence: strips of the moving aircraft. |
+| `.LFRDSEQ` | DEP Sequence: strips of the parked departures. |
+| `.LFRVL` | V and L buttons on the arrivals of the RWY Sequence. |
 | `.LFRARR` | DEP / ARR List. |
 | `.LFRTIMER` | Timer. |
 | `.LFRTRF 315` | Aircraft beyond range, up to FL315. |

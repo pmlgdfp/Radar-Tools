@@ -160,7 +160,7 @@ O plugin traz estas ferramentas todas. Cada uma também tem um projeto só dela,
 
 | Ferramenta | O que faz | Descargas |
 |---|---|---|
-| [Runway Sequence](https://github.com/pmlgdfp/Runway-Sequence) | Fitas eletrónicas da pista, para a torre | ![Runway-Sequence](https://img.shields.io/github/downloads/pmlgdfp/Runway-Sequence/total?label=) |
+| [Runway Sequence](https://github.com/pmlgdfp/Runway-Sequence) | Fitas eletrónicas para a torre: os parados numa lista, os que mexem na outra | ![Runway-Sequence](https://img.shields.io/github/downloads/pmlgdfp/Runway-Sequence/total?label=) |
 | [DEP ARR List](https://github.com/pmlgdfp/DEP-ARR-List) | Partidas e chegadas no radar de solo | ![DEP-ARR-List](https://img.shields.io/github/downloads/pmlgdfp/DEP-ARR-List/total?label=) |
 | [DEP ARR Timer](https://github.com/pmlgdfp/DEP-ARR-Timer) | Segundos até cada chegada e desde cada partida | ![DEP-ARR-Timer](https://img.shields.io/github/downloads/pmlgdfp/DEP-ARR-Timer/total?label=) |
 
@@ -201,7 +201,9 @@ Estas mudam ficheiros da tua vACC, por isso instalam-se à parte: [Aircraft Symb
 | `.LFRMSG` | Message Window. |
 | `.LFRMET` | METAR e TAF. |
 | `.LFRNOTAM` | Botão dos NOTAM. |
-| `.LFRSEQ` | Fitas da pista. |
+| `.LFRSEQ` | RWY Sequence: fitas dos aviões a mexer. |
+| `.LFRDSEQ` | DEP Sequence: fitas das partidas paradas. |
+| `.LFRVL` | Botões V e L nas chegadas da RWY Sequence. |
 | `.LFRARR` | DEP / ARR List. |
 | `.LFRTIMER` | Temporizador. |
 | `.LFRTRF 315` | Aviões fora do alcance, até FL315. |
