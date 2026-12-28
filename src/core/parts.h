@@ -104,5 +104,5 @@ static int AptElev(const char *a) {
     int v = 0; for (int i = 0; i < 4; i++) { const char c = (char)(a[i] & 0xDF); if (c < 'A' || c > 'Z') return 0; v = v * 26 + c - 'A'; }
     int l = 0, h = ELV_N - 1; while (l <= h) { const int m = (l + h) / 2; const unsigned char *p = g_elv + m * 5; const int k = p[0] | p[1] << 8 | p[2] << 16; if (k == v) return (short)(p[3] | p[4] << 8); if (k < v) l = m + 1; else h = m - 1; } return 0;
 }
-static bool TmaCs(const char *cs) { return cs && MPre(cs, "LPFR_TMA"); }   // v205: a posicao de cima de Faro
+static bool TmaCs(const char *cs) { return cs && (MPre(cs, "LPFR_TMA") || (MPre(cs, "LPFR_U") && MHas(cs, "_APP"))); }   // v205: a posicao de cima de Faro. v215: chama-se LPFR_U_APP; antes era LPFR_TMA
 static bool HomeCs(const char *cs) { return cs && MPre(cs, g_apt) && cs[4] == '_'; }     // uma posicao do aeroporto (LPFR_TWR...)

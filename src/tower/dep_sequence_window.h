@@ -7,7 +7,8 @@
     int PkRow(int y) { const int l = PkLine(), p = Qk(SB_P); return y < l ? pkOffs + (y - ky - Qk(SB_T) - 2 + p / 2) / p : (y - l - 3 + p / 2) / p + (PkClr() > pkOffs ? PkClr() : pkOffs); }
     void PkDrag(const char *cs, POINT Pt, bool rel) {                     // arrastar: na propria janela muda a ordem; em cima da RWY Sequence, faz push
         scpy(g_dragCs, cs, 12); g_dragX = Pt.x; g_dragY = Pt.y; g_dragScr = this; if (!rel) return; const int i = PkFind(cs); g_dragCs[0] = 0; g_dragScr = 0; if (i < 0) return; CPlugIn *pl = GetPlugIn();
-        if (SqIn(Pt)) {
+        if (!(g_may & AR_PK)) {} else if (SqIn(Pt)) {
+            if (!(g_may & AR_LO)) { RefreshAllLfr(); return; }
             Strip s; scpy(s.cs, cs, 12); scpy(s.box, g_pk[i].box, 4); scpy(s.stand, g_pk[i].stand, 8); s.still = s.pos = s.hold = GetTickCount(); s.act = true; if (!GsSay(pl, s.cs, "PUSH")) return; int sd, ix; if (SeqFind(s.cs, sd, ix)) return;
             Undismiss(s.cs); int k = (Pt.y - SqBelowTop()) / Qk(SB_P) + sqOff; if (Pt.y < SqBelowTop()) k = 0; PkDel(PkFind(s.cs)); SeqPut(1, k, s); SyMark();
         } else if (PkIn(Pt.x, Pt.y)) PkMove(i, PkRow(Pt.y));
@@ -24,7 +25,7 @@
         if (!f) { g_pkR = 6; x = ax; y = ay; } pkTmp = false; kx = x < ra.left ? ra.left : x; ky = y; SaveInt("LFR_K_x", kx); SaveInt("LFR_K_y", ky); SaveInt("LFR_K_n", g_pkR); RequestRefresh();
     }
     void PkApart() {                                                      // depois de mudar o tamanho: as janelas afastam-se, para nao se taparem
-        const int w = SqW(), p = Qk(SB_P), hs = Qk(SB_T) + 3 + (g_sqA + g_sqB + 1) * p, hk = PkH(), ht = SeqHeight(); const auto ov = [](int a, int ha, int b, int hb) { return a < b + hb && b < a + ha; };
+        const int w = SqW(), p = Qk(SB_P), hs = Qk(SB_T) + 3 + (g_sqA + g_sqB) * p + Qk(SB_R), hk = PkH(), ht = SeqHeight(); const auto ov = [](int a, int ha, int b, int hb) { return a < b + hb && b < a + ha; };
         if (sOn && tOn && ov(sy, hs, ty, ht)) { if (sx < tx && sx + w + 5 > tx) sx = tx - w - 5; else if (sx >= tx && tx + TM_W + 5 > sx) sx = tx + TM_W + 5; }
         if (kOn && kx < 9000 && tOn && ov(ky, hk, ty, ht)) { if (kx < tx && kx + w + 5 > tx) kx = tx - w - 5; else if (kx >= tx && tx + TM_W + 5 > kx) kx = tx + TM_W + 5; }
         if (kOn && kx < 9000 && sOn && ov(ky, hk, sy, hs)) { if (kx < sx && kx + w + 5 > sx) kx = sx - w - 5; else if (kx >= sx && sx + w + 5 > kx) kx = sx + w + 5; }
@@ -48,6 +49,6 @@
     }
     bool PkClick(const char *id, POINT Pt, RECT Area, int Button) {
         if (id[0] != 'P' || id[1] != 'K' || !id[2] || id[3] != ':') return false; CPlugIn *pl = GetPlugIn(); const char *cs = id + 4; if (id[2] == 'P') { pkOffs = pkHid ? pkOffs + g_pkR : 0; RequestRefresh(); return true; }
-        if (id[2] == 'S' && Button == BUTTON_RIGHT) { PkHide(cs); RefreshAllLfr(); return true; } CFlightPlan f = pl->FlightPlanSelect(cs); if (!f.IsValid()) return true; pl->SetASELAircraft(f); RcPick(cs); const bool ts = GetModuleHandleA("TopSky.dll") != 0 && id[2] == 'A';
+        if (id[2] == 'S' && Button == BUTTON_RIGHT) { if (g_may & AR_PK) { PkHide(cs); PkMark(); RefreshAllLfr(); } return true; } if (id[2] != 'S' && !(g_may & AR_PK)) return true; CFlightPlan f = pl->FlightPlanSelect(cs); if (!f.IsValid()) return true; pl->SetASELAircraft(f); RcPick(cs); const bool ts = GetModuleHandleA("TopSky.dll") != 0 && id[2] == 'A';
         const int fn = id[2] == 'K' ? TAG_ITEM_FUNCTION_SET_CLEARED_FLAG : id[2] == 'D' ? TAG_ITEM_FUNCTION_ASSIGNED_SID : id[2] == 'R' ? TAG_ITEM_FUNCTION_ASSIGNED_RUNWAY : id[2] == 'A' ? (ts ? 62 : TAG_ITEM_FUNCTION_SQUAWK_POPUP) : 0; if (fn) StartTagFunction(cs, NULL, 0, "", ts ? "TopSky plugin" : NULL, fn, Pt, Area); return true;
     }

@@ -371,6 +371,7 @@ static bool SqMoved(CFlightPlan &fp, bool twr, bool hasPos, CPosition ac, int ag
     return twr && hasPos && (gs >= 5 || agl > 300 || !*StandAt(ac));
 }
 
+static DWORD g_pkAt = 0; static void SyMark(); static void PkMark() { g_pkAt = Nz(GetTickCount()); }   // mudou-se a DEP Sequence a mao: segue para os outros controladores (tower/strip_sync.h)
 static void PkTake(const char *cs, char *box);                           // tower/dep_sequence.h: a letra que a calha ja tinha na DEP Sequence
 static void SeqUpdate(CPlugIn *pl) {
     DWORD now = GetTickCount();
@@ -417,7 +418,7 @@ static void SeqUpdate(CPlugIn *pl) {
         }
         if (depCond) {
             Strip s; scpy(s.cs, cs, 12); scpy(s.stand, hasPos ? StandAt(ac) : "", 8); s.box[0] = 0; s.aut = false;
-            s.arr = false; s.standManual = false; s.still = s.pos = now; PkTake(cs, s.box);
+            s.arr = false; s.standManual = false; s.still = s.pos = now; PkTake(cs, s.box); if (s.box[0] && g_pkAt) SyMark();
             SeqPut(1, g_nb, s);                       // partida: entra no fundo
         } else if (arrCond) {   // final, circuito ou VFR assumido pela TWR
             Strip s; scpy(s.cs, cs, 12); scpy(s.stand, StandOf(cs), 8); s.box[0] = 0; s.aut = fin;

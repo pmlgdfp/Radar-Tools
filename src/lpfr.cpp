@@ -206,6 +206,7 @@ static void RefreshAllLfr();
 #include "setup/vacc_files.h"
 #include "tower/runway_state.h"
 #include "tower/dep_sequence.h"
+#include "tower/strip_areas.h"
 static bool SqArrEta(CPlugIn *pl, const char *cs, char *out) {   // hora prevista de aterragem (UTC, hhmm)
     CRadarTarget rt = pl->RadarTargetSelect(cs);
     if (!rt.IsValid()) return false;
@@ -323,7 +324,7 @@ public:
         g_hook = SetWindowsHookExA(WH_MOUSE, LfrMouseProc, NULL, GetCurrentThreadId());   // roda do rato no radar de solo
         g_kHook = SetWindowsHookExA(WH_KEYBOARD, LfrKeyProc, NULL, GetCurrentThreadId());  // F11: ecra inteiro
         g_msgPl = this; if (!g_barT && (X(MX_KEY | MX_BAR) || M(MD_MSG))) g_barT = SetTimer(0, 0, 120, BarTimer); { int v = MA() ? 0 : 1; JanGet(false, "LFR_BAR", v); g_barOn = v == 0; v = 1; JanGet(false, "LFR_AUTO", v); g_auOn = v != 0; v = 1; JanGet(false, "LFR_SYNC", v); g_syOn = v != 0; v = 1; JanGet(false, "LFR_STCA", v); g_cfOn = v != 0; }
-        if (MA()) LfrSay(this, "Message", LFR_NAME, "Loaded (build 213). F11 = full screen. .LFRHELP = list of commands.", true, false, false, false, false); else LfrSay(this, "Message", LFR_NAME, "Loaded.", true, false, false, false, false);
+        if (MA()) LfrSay(this, "Message", LFR_NAME, "Loaded (build 216). F11 = full screen. .LFRHELP = list of commands.", true, false, false, false, false); else LfrSay(this, "Message", LFR_NAME, "Loaded.", true, false, false, false, false);
         if (MA()) LfrSay(this, "Message", LFR_NAME, hFont ? "Radar font loaded (applies to labels after EuroScope restart)" : "Radar font could not be loaded",
                            true, false, false, false, false);
         if (X(MX_TSF)) TsFonts(); if (MA() && g_std) { PrfHeal(this); SpStart(); PrfAll(this); SuStart(); } if (!MA() && M(MD_TMA)) SuStartT(); if (!MA() && X(MX_GND)) GfStart();
@@ -564,7 +565,7 @@ public:
         else if (ieq(sObjectId, "LFR_P_TITLE")) { px = Area.left; py = Area.top; if (Released) { SaveInt("LFR_P_x", px); SaveInt("LFR_P_y", py); } }
         else if (ieq(sObjectId, "LFR_A_TITLE")) { arX = Area.left < 0 ? 0 : Area.left; arY = Area.top < 0 ? 0 : Area.top; if (Released) { SaveInt("LFR_AR_x", arX); SaveInt("LFR_AR_y", arY); } }
         else if (ieq(sObjectId, "LFR_S_SIZE") || ieq(sObjectId, "LFR_T_SIZE")) {
-            if (sObjectId[4] == 'S') { const int k = (Area.right - sx) * 100 / SB_W; g_sqk = g_sqe = k < 70 ? 70 : k > 220 ? 220 : k; const int n = (Area.bottom - sy - Qk(SB_T) - 3 + Qk(SB_P) / 2) / Qk(SB_P) - g_sqA - 1; g_sqB = n < 2 ? 2 : n > 20 ? 20 : n; if (Released) { SaveInt("LFR_S_qk", g_sqk); SaveInt("LFR_S_qb", g_sqB); PkApart(); } RefreshAllLfr(); return; }   // para o lado, o tamanho; para baixo, quantas calhas cabem
+            if (sObjectId[4] == 'S') { const int k = (Area.right - sx) * 100 / SB_W; g_sqk = g_sqe = k < 70 ? 70 : k > 220 ? 220 : k; const int n = (Area.bottom - sy - Qk(SB_T) - 3 - Qk(SB_R) + Qk(SB_P) / 2) / Qk(SB_P) - g_sqA; g_sqB = n < 2 ? 2 : n > 20 ? 20 : n; if (Released) { SaveInt("LFR_S_qk", g_sqk); SaveInt("LFR_S_qb", g_sqB); PkApart(); } RefreshAllLfr(); return; }   // para o lado, o tamanho; para baixo, quantas calhas cabem
             const int k = (Area.right - tx) * 100 / TM_WB; g_sk = k < 80 ? 80 : k > 220 ? 220 : k; SqMax();
             if (Released) { int ux, uy; ArSpot(ux, uy); const bool ov = (tOn && sOn && tx < sx + SqW() && sx < tx + TM_W) || (aOn && tOn && ux < tx + TM_W && tx < ux + AR_W) || (aOn && sOn && ux < sx + SqW() && sx < ux + AR_W); RECT ra = GetRadarArea(); if (ov || (tOn && tx + TM_W > ra.right) || ty + SeqHeight() > ra.bottom) SqPlace(); else SaveInt("LFR_S_k", g_sk); }
         }
@@ -608,8 +609,8 @@ public:
         else if (ieq(sObjectId, "LFR_A_CLOSE")) { aOn = false; SaveInt("LFR_AR_on", 0); }
         else if (istarts(sObjectId, "W:") || istarts(sObjectId, "T:")) {   // caixa (E/W/L...) ou stand: escrever
             int sd, ix;
-            if (sObjectId[0] == 'W' && (ix = PkFind(sObjectId + 2)) >= 0) { if (Button == BUTTON_RIGHT) { g_pk[ix].box[0] = 0; BoxEnd(); } else BoxStart(g_pk[ix].cs); }   // DEP Sequence
-            else if (SeqFind(sObjectId + 2, sd, ix)) {
+            if (sObjectId[0] == 'W' && (ix = PkFind(sObjectId + 2)) >= 0) { if (!(g_may & AR_PK)) {} else if (Button == BUTTON_RIGHT) { g_pk[ix].box[0] = 0; BoxEnd(); PkMark(); } else BoxStart(g_pk[ix].cs); }   // DEP Sequence
+            else if (SeqFind(sObjectId + 2, sd, ix) && SqEdit(sd)) {
                 Strip &st = sd ? g_below[ix] : g_above[ix];
                 if (Button == BUTTON_RIGHT && sObjectId[0] == 'W') { st.box[0] = 0; BoxEnd(); SyMark(); }
                 else if (sObjectId[0] == 'W') {
@@ -636,7 +637,7 @@ public:
             CFlightPlan f = GetPlugIn()->FlightPlanSelect(sObjectId + 2); if (f.IsValid()) { GetPlugIn()->SetASELAircraft(f); RcPick(sObjectId + 2); }
         } else if (istarts(sObjectId, "S:") && Button == BUTTON_RIGHT) {   // tirar a fita
             int sd, ix;
-            if (SeqFind(sObjectId + 2, sd, ix)) {
+            if (SeqFind(sObjectId + 2, sd, ix) && SqEdit(sd)) {
                 CFlightPlan f = GetPlugIn()->FlightPlanSelect(sObjectId + 2);
                 SeqTake(sd, ix); DoDismiss(sObjectId + 2, f.IsValid() ? f.GetGroundState() : "", true); SyMark();
             }
@@ -918,7 +919,7 @@ public:
     // -------------------------------------------------------------- janela Posicoes Ativas
     void DrawPositions(HDC dc) {
         PosItem it[64]; int n = 0; static struct { char cs[16]; DWORD t; } sn[48]; const DWORD now = GetTickCount();   // sn: quem o EuroScope viu ha pouco (se desapareceu, desligou-se)
-        CPlugIn *pl = GetPlugIn(); const auto nm = [](const char *c) { return TmaCs(c) ? "LPFR_TMA" : c; }; const auto has = [&](const char *c) { for (int i = 0; i < n; i++) if (ieq(it[i].cs, c)) return true; return false; };
+        CPlugIn *pl = GetPlugIn(); const auto nm = [](const char *c) { return c; }; const auto has = [&](const char *c) { for (int i = 0; i < n; i++) if (ieq(it[i].cs, c)) return true; return false; };
         CController me = pl->ControllerMyself(); const char *mc = me.IsValid() && pl->GetConnectionType() != CONNECTION_TYPE_NO ? me.GetCallsign() : 0;
         if (mc && *mc && !isAtis(mc) && (me.IsController() || PosCs(mc))) {      // v207: a propria aparece logo que se liga; sem frequencia primaria escolhida no EuroScope, a frequencia fica a tracos
             const double f = me.GetPrimaryFrequency(); scpy(it[n].cs, nm(mc), 20); if (f > 117.9 && f < 137.0) fmt_freq(f, it[n].fq); else scpy(it[n].fq, "---.---", 12); n++; }

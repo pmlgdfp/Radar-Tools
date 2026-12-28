@@ -102,6 +102,7 @@ The main file is [`lpfr.cpp`](lpfr.cpp): it joins all the parts and receives the
 | [`tower/dep_sequence.h`](tower/dep_sequence.h) | The rules of the DEP Sequence. |
 | [`tower/dep_sequence_window.h`](tower/dep_sequence_window.h) | The DEP Sequence window. |
 | [`tower/runway_state.h`](tower/runway_state.h) | Who is on the runway. |
+| [`tower/strip_areas.h`](tower/strip_areas.h) | Who moves which strips: GND below, TWR above. |
 | [`tower/strip_letter.h`](tower/strip_letter.h) | The cell to type a letter on the strip. |
 | [`tower/strip_sync.h`](tower/strip_sync.h) | The same strips on all the controllers. |
 | [`tower/dep_arr_list.h`](tower/dep_arr_list.h) | The DEP / ARR List. |
@@ -134,7 +135,7 @@ The main file is [`lpfr.cpp`](lpfr.cpp): it joins all the parts and receives the
 | File | What it is |
 |---|---|
 | [`setup/vacc_files.h`](setup/vacc_files.h) | The lines that some parts add to the files of the vACC. It keeps a copy first. |
-| [`setup/lpfr_tma.h`](setup/lpfr_tma.h) | The position LPFR_TMA. Only in LPFR-TMA.dll and in the complete package. |
+| [`setup/lpfr_tma.h`](setup/lpfr_tma.h) | The position LPFR_U_APP (Faro TMA). Only in LPFR-TMA.dll and in the complete package. |
 | [`setup/first_run.h`](setup/first_run.h) | Prepares the files of Faro. Only in the complete package. |
 | [`setup/startup.h`](setup/startup.h) | Keeps the profiles the same. Only in the complete package. |
 | [`setup/rename.h`](setup/rename.h) | Changes the old name of the plug-in in the settings. |

@@ -102,6 +102,7 @@ O principal é o [`lpfr.cpp`](lpfr.cpp): junta as partes todas e recebe os cliqu
 | [`tower/dep_sequence.h`](tower/dep_sequence.h) | As regras da DEP Sequence. |
 | [`tower/dep_sequence_window.h`](tower/dep_sequence_window.h) | A janela DEP Sequence. |
 | [`tower/runway_state.h`](tower/runway_state.h) | Quem está na pista. |
+| [`tower/strip_areas.h`](tower/strip_areas.h) | Quem mexe em que calhas: a GND em baixo, a TWR em cima. |
 | [`tower/strip_letter.h`](tower/strip_letter.h) | A casa para escrever uma letra na fita. |
 | [`tower/strip_sync.h`](tower/strip_sync.h) | As fitas iguais em todos os controladores. |
 | [`tower/dep_arr_list.h`](tower/dep_arr_list.h) | A DEP / ARR List. |
@@ -134,7 +135,7 @@ O principal é o [`lpfr.cpp`](lpfr.cpp): junta as partes todas e recebe os cliqu
 | Ficheiro | O que é |
 |---|---|
 | [`setup/vacc_files.h`](setup/vacc_files.h) | As linhas que algumas partes juntam aos ficheiros da vACC. Guarda uma cópia antes. |
-| [`setup/lpfr_tma.h`](setup/lpfr_tma.h) | A posição LPFR_TMA. Só no LPFR-TMA.dll e no pacote completo. |
+| [`setup/lpfr_tma.h`](setup/lpfr_tma.h) | A posição LPFR_U_APP (Faro TMA). Só no LPFR-TMA.dll e no pacote completo. |
 | [`setup/first_run.h`](setup/first_run.h) | Prepara os ficheiros de Faro. Só no pacote completo. |
 | [`setup/startup.h`](setup/startup.h) | Deixa os perfis iguais. Só no pacote completo. |
 | [`setup/rename.h`](setup/rename.h) | Troca o nome antigo do plugin nas definições. |

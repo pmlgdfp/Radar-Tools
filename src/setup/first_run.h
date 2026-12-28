@@ -165,15 +165,15 @@ static void SuCoast() {
 #include "setup/lpfr_tma.h"
 #include "setup/rename.h"
 static DWORD WINAPI SuThread(void *mod) { SuGround(); SuEse(); SuTma(); SuAir(); SuPrf(); SuCoast(); g_suEnd = 1; if (mod) FreeLibraryAndExitThread((HINSTANCE)mod, 0); return 0; }
-static DWORD WINAPI SuThreadT(void *mod) { SuTma(); g_suEnd = 1; if (mod) FreeLibraryAndExitThread((HINSTANCE)mod, 0); return 0; }   // so a posicao LPFR_TMA (LPFR-TMA.dll)
+static DWORD WINAPI SuThreadT(void *mod) { SuTma(); g_suEnd = 1; if (mod) FreeLibraryAndExitThread((HINSTANCE)mod, 0); return 0; }   // so a posicao LPFR_U_APP (LPFR-TMA.dll)
 static void SuStartT() { static bool on = false; if (on) return; on = true; HINSTANCE mod = 0; GetModuleHandleExA(4, (const char *)&SuThreadT, &mod); HANDLE t = CreateThread(0, 0, SuThreadT, mod, 0, 0); if (t) CloseHandle(t); }
 static void SuStart() { HINSTANCE mod = 0; GetModuleHandleExA(4, (const char *)&SuThread, &mod); HANDLE t = CreateThread(0, 0, SuThread, mod, 0, 0); if (t) CloseHandle(t); }
 static void SuTick(CPlugIn *pl) {
     if (g_suEnd != 1) return; g_suEnd = 2; const int ok = g_suOk, bad = g_suBad; if (ok) {
-        char t[200]; int k = 0; const auto put = [&](const char *s) { while (*s && k < 198) t[k++] = *s++; t[k] = 0; }; put("Ready:"); if (ok & 1) put(" Faro ground map,"); if (ok & 2) put(" sector file (aircraft on the ground, SIDs),"); if (ok & 4) put(" airline names,"); if (ok & 8) put(" profiles,"); if (ok & 32) put(" coastline,"); if (ok & 64) put(" LPFR_TMA position,"); if (ok & 128) put(" new name (LPPC Tools),"); k--; put(". Close and open EuroScope once to use it.");
+        char t[200]; int k = 0; const auto put = [&](const char *s) { while (*s && k < 198) t[k++] = *s++; t[k] = 0; }; put("Ready:"); if (ok & 1) put(" Faro ground map,"); if (ok & 2) put(" sector file (aircraft on the ground, SIDs),"); if (ok & 4) put(" airline names,"); if (ok & 8) put(" profiles,"); if (ok & 32) put(" coastline,"); if (ok & 64) put(" LPFR_U_APP position,"); if (ok & 128) put(" new name (LPPC Tools),"); k--; put(". Close and open EuroScope once to use it.");
         LfrSay(pl, "Message", LFR_NAME, t, true, true, true, false, false);
     }
     if (bad & 16) LfrSay(pl, "Message", LFR_NAME, "Faro ground map not created: install the latest LPPC package from the vACC first (the original sector file is needed), then open EuroScope again.", true, true, true, false, false);
-    if (bad == 64) LfrSay(pl, "Message", LFR_NAME, "LPFR_TMA position not added yet (no permission). Close EuroScope, right click on it > Run as administrator, wait for \"Ready\", close it and open it normally.", true, true, true, false, false);
+    if (bad == 64) LfrSay(pl, "Message", LFR_NAME, "LPFR_U_APP position not added yet (no permission). Close EuroScope, right click on it > Run as administrator, wait for \"Ready\", close it and open it normally.", true, true, true, false, false);
     else if (bad & 239) LfrSay(pl, "Message", LFR_NAME, "Could not write in the EuroScope folder (no permission). See LEIA-ME.txt, SEM PERMISSAO.", true, true, true, false, false);
 }

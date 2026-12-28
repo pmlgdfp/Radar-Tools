@@ -2,8 +2,8 @@
 //  v208: ao ligar, a frequencia da minha posicao fica logo como principal, como se marcasse Prim na janela Voice Communication Setup.
 //  So uma vez por ligacao, e so se ainda nao houver nenhuma marcada (ou se tiver ficado a de outra posicao do mesmo aeroporto).
 // ======================================================================
-static bool PrCs(const char *n, const char *cs, bool same) {            // o canal n ("LPFR_TMA Faro TMA") e da posicao cs? same = indicativo igual; senao, mesmo aeroporto e mesmo fim (LPFR_M_TWR -> LPFR_TWR)
-    int a = 0; while (n[a] > ' ') a++; const int b = slen(cs); if (a < 7 || b < 7 || (same && a != b)) return false;
+static bool PrCs(const char *n, const char *cs, bool same) {            // o canal n ("LPFR_U_APP Faro TMA") e da posicao cs? same = indicativo igual; senao, mesmo aeroporto e mesmo fim (LPFR_M_TWR -> LPFR_TWR)
+    int a = 0; while (n[a] > ' ') a++; const int b = slen(cs); if (a < 7 || b < 7 || (same ? a != b : TmaCs(n) != TmaCs(cs))) return false;
     for (int i = 0; i < (same ? a : 5); i++) if ((n[i] | 32) != (cs[i] | 32)) return false; for (int i = 1; i <= 4; i++) if ((n[a - i] | 32) != (cs[b - i] | 32)) return false; return true;
 }
 static void PrimTick(CPlugIn *pl) {
