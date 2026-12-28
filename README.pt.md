@@ -2,13 +2,15 @@
 
 Todas as ferramentas num só plugin.
 
-[English](README.md) · **Português** · [Descarregar](download) · [Manual em PDF](manual/Radar-Tools-Manual-PT.pdf)
+[English](README.md) · **Português** · [Descarregar](https://github.com/pmlgdfp/Radar-Tools/releases/latest) · [Manual em PDF](manual/Radar-Tools-Manual-PT.pdf)
+
+![Downloads](https://img.shields.io/github/downloads/pmlgdfp/Radar-Tools/total?label=downloads)
 
 ![Radar Tools](images/screen-radar.png)
 
 ## Instalar e usar, em resumo
 
-1. Descarrega [`Radar-Tools-Quick.exe`](download/Radar-Tools-Quick.exe?raw=true), fecha o EuroScope e dá-lhe dois cliques. Ele instala tudo sozinho.
+1. Descarrega [`Radar-Tools-Quick.exe`](https://github.com/pmlgdfp/Radar-Tools/releases/latest/download/Radar-Tools-Quick.exe), fecha o EuroScope e dá-lhe dois cliques. Ele instala tudo sozinho.
 2. Abre o EuroScope: já está ligado.
 3. Fecha e volta a abrir o EuroScope uma vez. As janelas abrem-se em **Shortcut...**, na barra de cima.
 
@@ -33,14 +35,14 @@ O **Radar Tools** é o plugin do LPPC Tools sozinho: todas as listas, janelas e 
 
 ### O que há para descarregar
 
-Está tudo na página do projeto, na pasta [`download`](download). Escolhe **um** destes ficheiros:
+Está tudo na página do projeto, nos [Releases](https://github.com/pmlgdfp/Radar-Tools/releases/latest). Escolhe **um** destes ficheiros:
 
 | Ficheiro | Para que serve |
 |---|---|
-| [`Radar-Tools-Quick.exe`](download/Radar-Tools-Quick.exe?raw=true) | Rápido. Dois cliques e fica pronto: encontra o EuroScope, instala e liga. Com mais dois cliques, tira. |
-| [`Radar-Tools-Setup.exe`](download/Radar-Tools-Setup.exe?raw=true) | Normal. Instalador em que escolhes a pasta. |
-| [`Radar-Tools.zip`](download/Radar-Tools.zip?raw=true) | O plugin, este manual e as licenças, para copiar à mão. |
-| [`Radar-Tools.dll`](download/Radar-Tools.dll?raw=true) | Só o plugin. |
+| [`Radar-Tools-Quick.exe`](https://github.com/pmlgdfp/Radar-Tools/releases/latest/download/Radar-Tools-Quick.exe) | Rápido. Dois cliques e fica pronto: encontra o EuroScope, instala e liga. Com mais dois cliques, tira. |
+| [`Radar-Tools-Setup.exe`](https://github.com/pmlgdfp/Radar-Tools/releases/latest/download/Radar-Tools-Setup.exe) | Normal. Instalador em que escolhes a pasta. |
+| [`Radar-Tools.zip`](https://github.com/pmlgdfp/Radar-Tools/releases/latest/download/Radar-Tools.zip) | O plugin, este manual e as licenças, para copiar à mão. |
+| [`Radar-Tools.dll`](https://github.com/pmlgdfp/Radar-Tools/releases/latest/download/Radar-Tools.dll) | Só o plugin. |
 
 ### Rápido
 
@@ -111,58 +113,58 @@ O plugin traz estas ferramentas todas. Cada uma também tem um projeto só dela,
 
 ### Listas
 
-| Ferramenta | O que faz |
-|---|---|
-| [Departure List](https://github.com/pmlgdfp/Departure-List) | A lista de partidas do teu aeroporto |
-| [ETWR List](https://github.com/pmlgdfp/ETWR-List) | Voos que vão entrar no teu setor |
-| [Sector List](https://github.com/pmlgdfp/Sector-List) | Todos os voos do teu setor numa lista |
-| [Traffic Management List](https://github.com/pmlgdfp/Traffic-Management-List) | Sequência das chegadas, com hora e espera |
-| [Uncontrolled List](https://github.com/pmlgdfp/Uncontrolled-List) | Voos que não são de ninguém |
-| [Lost List](https://github.com/pmlgdfp/Lost-List) | Voos que perderam o sinal de radar |
+| Ferramenta | O que faz | Descargas |
+|---|---|---|
+| [Departure List](https://github.com/pmlgdfp/Departure-List) | A lista de partidas do teu aeroporto | ![Departure-List](https://img.shields.io/github/downloads/pmlgdfp/Departure-List/total?label=) |
+| [ETWR List](https://github.com/pmlgdfp/ETWR-List) | Voos que vão entrar no teu setor | ![ETWR-List](https://img.shields.io/github/downloads/pmlgdfp/ETWR-List/total?label=) |
+| [Sector List](https://github.com/pmlgdfp/Sector-List) | Todos os voos do teu setor numa lista | ![Sector-List](https://img.shields.io/github/downloads/pmlgdfp/Sector-List/total?label=) |
+| [Traffic Management List](https://github.com/pmlgdfp/Traffic-Management-List) | Sequência das chegadas, com hora e espera | ![Traffic-Management-List](https://img.shields.io/github/downloads/pmlgdfp/Traffic-Management-List/total?label=) |
+| [Uncontrolled List](https://github.com/pmlgdfp/Uncontrolled-List) | Voos que não são de ninguém | ![Uncontrolled-List](https://img.shields.io/github/downloads/pmlgdfp/Uncontrolled-List/total?label=) |
+| [Lost List](https://github.com/pmlgdfp/Lost-List) | Voos que perderam o sinal de radar | ![Lost-List](https://img.shields.io/github/downloads/pmlgdfp/Lost-List/total?label=) |
 
 ### Aviões e etiquetas
 
-| Ferramenta | O que faz |
-|---|---|
-| [Radar Labels](https://github.com/pmlgdfp/Radar-Labels) | As etiquetas dos aviões com uma letra fácil de ler |
-| [Extended Label](https://github.com/pmlgdfp/Extended-Label) | Tudo sobre um voo numa caixa preta |
-| [CPDLC Labels](https://github.com/pmlgdfp/CPDLC-Labels) | Ver no indicativo quem está ligado por CPDLC |
-| [Always Callsign](https://github.com/pmlgdfp/Always-Callsign) | O indicativo sempre à vista na etiqueta |
-| [Traffic Beyond Range](https://github.com/pmlgdfp/Traffic-Beyond-Range) | Ver aviões para lá do alcance do EuroScope |
-| [Conflict Alert](https://github.com/pmlgdfp/Conflict-Alert) | Aviso de conflito entre dois aviões |
+| Ferramenta | O que faz | Descargas |
+|---|---|---|
+| [Radar Labels](https://github.com/pmlgdfp/Radar-Labels) | As etiquetas dos aviões com uma letra fácil de ler | ![Radar-Labels](https://img.shields.io/github/downloads/pmlgdfp/Radar-Labels/total?label=) |
+| [Extended Label](https://github.com/pmlgdfp/Extended-Label) | Tudo sobre um voo numa caixa preta | ![Extended-Label](https://img.shields.io/github/downloads/pmlgdfp/Extended-Label/total?label=) |
+| [CPDLC Labels](https://github.com/pmlgdfp/CPDLC-Labels) | Ver no indicativo quem está ligado por CPDLC | ![CPDLC-Labels](https://img.shields.io/github/downloads/pmlgdfp/CPDLC-Labels/total?label=) |
+| Always Callsign | O indicativo sempre à vista na etiqueta |  |
+| [Traffic Beyond Range](https://github.com/pmlgdfp/Traffic-Beyond-Range) | Ver aviões para lá do alcance do EuroScope | ![Traffic-Beyond-Range](https://img.shields.io/github/downloads/pmlgdfp/Traffic-Beyond-Range/total?label=) |
+| [Conflict Alert](https://github.com/pmlgdfp/Conflict-Alert) | Aviso de conflito entre dois aviões | ![Conflict-Alert](https://img.shields.io/github/downloads/pmlgdfp/Conflict-Alert/total?label=) |
 
 ### Mapas, rotas, cores e letra
 
-| Ferramenta | O que faz |
-|---|---|
-| [Second Radar](https://github.com/pmlgdfp/Second-Radar) | Um segundo mapa dentro do radar |
-| [Routes and Vectors](https://github.com/pmlgdfp/Routes-and-Vectors) | Rota com horas, vetores e diretos no mapa |
-| [VFR Routes](https://github.com/pmlgdfp/VFR-Routes) | A rota dos voos VFR, com horas |
+| Ferramenta | O que faz | Descargas |
+|---|---|---|
+| [Second Radar](https://github.com/pmlgdfp/Second-Radar) | Um segundo mapa dentro do radar | ![Second-Radar](https://img.shields.io/github/downloads/pmlgdfp/Second-Radar/total?label=) |
+| [Routes and Vectors](https://github.com/pmlgdfp/Routes-and-Vectors) | Rota com horas, vetores e diretos no mapa | ![Routes-and-Vectors](https://img.shields.io/github/downloads/pmlgdfp/Routes-and-Vectors/total?label=) |
+| VFR Routes | A rota dos voos VFR, com horas |  |
 
 ### Janelas, barra, rato e teclado
 
-| Ferramenta | O que faz |
-|---|---|
-| [Message Window](https://github.com/pmlgdfp/Message-Window) | As mensagens todas numa janela com separadores |
-| [METAR Bar](https://github.com/pmlgdfp/METAR-Bar) | METAR, TAF e letra do ATIS na barra de cima |
-| [NOTAM Window](https://github.com/pmlgdfp/NOTAM-Window) | Os NOTAM dos aeroportos dentro do radar |
-| [Airport ATIS](https://github.com/pmlgdfp/Airport-ATIS) | O ATIS de qualquer aeroporto, feito e atualizado sozinho |
-| [Radar Clock](https://github.com/pmlgdfp/Radar-Clock) | O relógio do radar, em UTC |
-| [Active Positions](https://github.com/pmlgdfp/Active-Positions) | Posições ligadas e as frequências delas |
-| [Sensor Status](https://github.com/pmlgdfp/Sensor-Status) | Estado dos radares e dos outros sensores |
-| [Full Screen](https://github.com/pmlgdfp/Full-Screen) | O EuroScope em ecrã inteiro com a tecla F11 |
-| [Radar Mouse](https://github.com/pmlgdfp/Radar-Mouse) | O rato como num sistema de radar |
-| [Radar Keys](https://github.com/pmlgdfp/Radar-Keys) | As teclas F como num teclado de radar |
+| Ferramenta | O que faz | Descargas |
+|---|---|---|
+| [Message Window](https://github.com/pmlgdfp/Message-Window) | As mensagens todas numa janela com separadores | ![Message-Window](https://img.shields.io/github/downloads/pmlgdfp/Message-Window/total?label=) |
+| METAR Bar | METAR, TAF e letra do ATIS na barra de cima |  |
+| NOTAM Window | Os NOTAM dos aeroportos dentro do radar |  |
+| [Airport ATIS](https://github.com/pmlgdfp/Airport-ATIS) | O ATIS de qualquer aeroporto, feito e atualizado sozinho | ![Airport-ATIS](https://img.shields.io/github/downloads/pmlgdfp/Airport-ATIS/total?label=) |
+| [Radar Clock](https://github.com/pmlgdfp/Radar-Clock) | O relógio do radar, em UTC | ![Radar-Clock](https://img.shields.io/github/downloads/pmlgdfp/Radar-Clock/total?label=) |
+| [Active Positions](https://github.com/pmlgdfp/Active-Positions) | Posições ligadas e as frequências delas | ![Active-Positions](https://img.shields.io/github/downloads/pmlgdfp/Active-Positions/total?label=) |
+| [Sensor Status](https://github.com/pmlgdfp/Sensor-Status) | Estado dos radares e dos outros sensores | ![Sensor-Status](https://img.shields.io/github/downloads/pmlgdfp/Sensor-Status/total?label=) |
+| [Full Screen](https://github.com/pmlgdfp/Full-Screen) | O EuroScope em ecrã inteiro com a tecla F11 | ![Full-Screen](https://img.shields.io/github/downloads/pmlgdfp/Full-Screen/total?label=) |
+| [Radar Mouse](https://github.com/pmlgdfp/Radar-Mouse) | O rato como num sistema de radar | ![Radar-Mouse](https://img.shields.io/github/downloads/pmlgdfp/Radar-Mouse/total?label=) |
+| Radar Keys | As teclas F como num teclado de radar |  |
 
 ### Torre e solo
 
-| Ferramenta | O que faz |
-|---|---|
-| [Runway Sequence](https://github.com/pmlgdfp/Runway-Sequence) | Fitas eletrónicas da pista, para a torre |
-| [DEP ARR List](https://github.com/pmlgdfp/DEP-ARR-List) | Partidas e chegadas no radar de solo |
-| [DEP ARR Timer](https://github.com/pmlgdfp/DEP-ARR-Timer) | Segundos até cada chegada e desde cada partida |
+| Ferramenta | O que faz | Descargas |
+|---|---|---|
+| [Runway Sequence](https://github.com/pmlgdfp/Runway-Sequence) | Fitas eletrónicas da pista, para a torre | ![Runway-Sequence](https://img.shields.io/github/downloads/pmlgdfp/Runway-Sequence/total?label=) |
+| [DEP ARR List](https://github.com/pmlgdfp/DEP-ARR-List) | Partidas e chegadas no radar de solo | ![DEP-ARR-List](https://img.shields.io/github/downloads/pmlgdfp/DEP-ARR-List/total?label=) |
+| [DEP ARR Timer](https://github.com/pmlgdfp/DEP-ARR-Timer) | Segundos até cada chegada e desde cada partida | ![DEP-ARR-Timer](https://img.shields.io/github/downloads/pmlgdfp/DEP-ARR-Timer/total?label=) |
 
-Estas mudam ficheiros da tua vACC, por isso instalam-se à parte: [Aircraft Symbols](https://github.com/pmlgdfp/Aircraft-Symbols), [Ground Traffic Filter](https://github.com/pmlgdfp/Ground-Traffic-Filter), [Altitude Alert](https://github.com/pmlgdfp/Altitude-Alert), [TopSky Fonts](https://github.com/pmlgdfp/TopSky-Fonts), [Radar Colours](https://github.com/pmlgdfp/Radar-Colours), [Radar Font](https://github.com/pmlgdfp/Radar-Font), [Airline Callsigns](https://github.com/pmlgdfp/Airline-Callsigns).
+Estas mudam ficheiros da tua vACC, por isso instalam-se à parte: [Aircraft Symbols](https://github.com/pmlgdfp/Aircraft-Symbols), [Ground Traffic Filter](https://github.com/pmlgdfp/Ground-Traffic-Filter), [Altitude Alert](https://github.com/pmlgdfp/Altitude-Alert), [TopSky Fonts](https://github.com/pmlgdfp/TopSky-Fonts), Radar Colours, [Radar Font](https://github.com/pmlgdfp/Radar-Font), Airline Callsigns.
 
 ## Passo a passo
 
