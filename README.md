@@ -192,6 +192,7 @@ These change files of your vACC, so they are installed separately: [Aircraft Sym
 | Command | What it does |
 |---|---|
 | `.LFRDEP` | Departure List. |
+| `.LFRGDL` | Global Departure List: departures from aerodromes without a tower. |
 | `.LFRSECT` | Sector List. |
 | `.LFRETWR` | ETWR List. |
 | `.LFRTML` | Traffic Management List. |
@@ -207,7 +208,7 @@ These change files of your vACC, so they are installed separately: [Aircraft Sym
 | `.LFRNOTAM` | NOTAM button. |
 | `.LFRSEQ` | RWY Sequence: strips of the moving aircraft. |
 | `.LFRDSEQ` | DEP Sequence: strips of the parked departures. |
-| `.LFRVL` | V and L buttons on the arrivals of the RWY Sequence. |
+| `.LFRVL` | V and L buttons on the arrivals and T/O on the departures of the RWY Sequence. |
 | `.LFRARR` | DEP / ARR List. |
 | `.LFRTIMER` | Timer. |
 | `.LFRTRF 315` | Aircraft beyond range, up to FL315. |

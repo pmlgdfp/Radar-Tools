@@ -192,6 +192,7 @@ Estas mudam ficheiros da tua vACC, por isso instalam-se à parte: [Aircraft Symb
 | Comando | O que faz |
 |---|---|
 | `.LFRDEP` | Departure List. |
+| `.LFRGDL` | Global Departure List: partidas de aeródromos sem torre. |
 | `.LFRSECT` | Sector List. |
 | `.LFRETWR` | ETWR List. |
 | `.LFRTML` | Traffic Management List. |
@@ -207,7 +208,7 @@ Estas mudam ficheiros da tua vACC, por isso instalam-se à parte: [Aircraft Symb
 | `.LFRNOTAM` | Botão dos NOTAM. |
 | `.LFRSEQ` | RWY Sequence: fitas dos aviões a mexer. |
 | `.LFRDSEQ` | DEP Sequence: fitas das partidas paradas. |
-| `.LFRVL` | Botões V e L nas chegadas da RWY Sequence. |
+| `.LFRVL` | Botões V e L nas chegadas e T/O nas partidas da RWY Sequence. |
 | `.LFRARR` | DEP / ARR List. |
 | `.LFRTIMER` | Temporizador. |
 | `.LFRTRF 315` | Aviões fora do alcance, até FL315. |
